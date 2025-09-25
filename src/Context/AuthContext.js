@@ -1,13 +1,31 @@
-import React, { createContext, useState, useContext } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [auth, setAuth] = useState({ token: null, rol: null });
+  const [auth, setAuth] = useState({
+    token: null,
+    rol: null,
+  });
+
+
+  useEffect(() => {
+    const savedAuth = localStorage.getItem("auth");
+    if (savedAuth) {
+      setAuth(JSON.parse(savedAuth));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (auth.token) {
+      localStorage.setItem("auth", JSON.stringify(auth));
+    } else {
+      localStorage.removeItem("auth");
+    }
+  }, [auth]);
 
   const login = (token, rol) => {
     setAuth({ token, rol });
-    localStorage.setItem("auth", JSON.stringify({ token, rol }));
   };
 
   const logout = () => {

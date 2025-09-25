@@ -5,6 +5,7 @@ import { ListaLibros } from "./Components/ListaLibros";
 import { Login } from "./Components/Login";
 import { AuthProvider } from "./Context/AuthContext";
 import "./App.css";
+import NuevoLibro from "./Components/NuevoLibro";
 
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
         <Routes>
           <Route path="/" element={<ListaLibros />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/nuevo-libro" element={<NuevoLibro />} /> 
         </Routes>
       </Router>
     </AuthProvider>
